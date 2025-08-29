@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics Dashboard - Yacobs</title>
+    <link rel="stylesheet" href="styles.css?v=2.3">
+    <link rel="stylesheet" href="analytics.css?v=2.1">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <a href="landing.html" class="logo">
+                    <img src="https://xdmncndcvpkiyjxlrcms.supabase.co/storage/v1/object/public/logos/Yacobs%20Logo.png" alt="Yacobs Logo">
+                </a>
+                <ul class="nav-links">
+                    <li><a href="landing.html">Home</a></li>
+                    <li class="dropdown">
+                        <a href="catalog.html">Catálogo</a>
+                        <div class="dropdown-content">
+                            <a href="catalog.html">Todos los Productos</a>
+                            <a href="catalog.html?category=Salsas y Escabeches">Salsas y Escabeches</a>
+                            <a href="catalog.html?category=Mermeladas">Mermeladas</a>
+                            <a href="catalog.html?category=Frutas al Jugo">Frutas al Jugo</a>
+            
+                            <a href="catalog.html?category=Conservas y Encurtidos">Conservas y Encurtidos</a>
+                            <a href="catalog.html?category=Purés y Carnes de Fruta">Purés y Carnes de Fruta</a>
+                            <a href="catalog.html?category=Granos y Otros">Granos y Otros</a>
+                        </div>
+                    </li>
+
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="analytics-main">
+        <div class="container">
+            <!-- Header Section -->
+            <div class="analytics-header">
+                <div class="header-content">
+                    <h1>Sales Analytics Dashboard</h1>
+                    <p>Comprehensive business insights and performance metrics</p>
+                </div>
+                <div class="date-display">
+                    <span>Last updated: <span id="current-date"></span></span>
+                </div>
+            </div>
+            
+            <!-- Sales Metrics Cards -->
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <h3>Total Revenue</h3>
+                        <div class="metric-icon">💰</div>
+                    </div>
+                    <div class="metric-value" id="total-revenue">$0</div>
+                    <p class="metric-description">Lifetime sales revenue</p>
+                    <div class="metric-trend positive">
+                        <span>↗</span> +12.5% from last month
+                    </div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <h3>Total Orders</h3>
+                        <div class="metric-icon">🛍️</div>
+                    </div>
+                    <div class="metric-value" id="total-orders">0</div>
+                    <p class="metric-description">All time order count</p>
+                    <div class="metric-trend positive">
+                        <span>↗</span> +8.3% from last month
+                    </div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <h3>Pending Orders</h3>
+                        <div class="metric-icon">⏰</div>
+                    </div>
+                    <div class="metric-value" id="pending-orders">0</div>
+                    <p class="metric-description">Awaiting processing</p>
+                    <div class="metric-trend neutral">
+                        <span>→</span> No change
+                    </div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <h3>Completed Orders</h3>
+                        <div class="metric-icon">✅</div>
+                    </div>
+                    <div class="metric-value" id="completed-orders">0</div>
+                    <p class="metric-description">Delivered to customers</p>
+                    <div class="metric-trend positive">
+                        <span>↗</span> +15.2% from last month
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Metrics -->
+            <div class="secondary-metrics">
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <h3>Active Products</h3>
+                        <div class="metric-icon">📦</div>
+                    </div>
+                    <div class="metric-value" id="product-count">0</div>
+                    <p class="metric-description">Products in catalog</p>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <h3>Average Order Value</h3>
+                        <div class="metric-icon">📊</div>
+                    </div>
+                    <div class="metric-value" id="avg-order-value">$0</div>
+                    <p class="metric-description">Per transaction</p>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <h3>Customer Satisfaction</h3>
+                        <div class="metric-icon">⭐</div>
+                    </div>
+                    <div class="metric-value" id="satisfaction">4.8/5</div>
+                    <p class="metric-description">Average rating</p>
+                </div>
+            </div>
+
+            <!-- Charts and Tables Section -->
+            <div class="analytics-content">
+                <!-- Sales Chart -->
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3>Monthly Sales Trend</h3>
+                        <div class="chart-controls">
+                            <select id="chart-period">
+                                <option value="6">Last 6 months</option>
+                                <option value="12" selected>Last 12 months</option>
+                                <option value="24">Last 2 years</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="chart-content">
+                        <canvas id="sales-chart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Recent Orders Table -->
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3>Recent Orders</h3>
+                        <a href="#" class="view-all-link">View All Orders</a>
+                    </div>
+                    <div class="table-content">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ORDER ID</th>
+                                    <th>CUSTOMER</th>
+                                    <th>DATE</th>
+                                    <th>STATUS</th>
+                                    <th>TOTAL</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recent-orders-table">
+                                <!-- Orders will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Top Products Table -->
+                <div class="table-container full-width">
+                    <div class="table-header">
+                        <h3>Top Performing Products</h3>
+                        <a href="products.html" class="view-all-link">Manage Products</a>
+                    </div>
+                    <div class="table-content">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>PRODUCT</th>
+                                    <th>CATEGORY</th>
+                                    <th>UNITS SOLD</th>
+                                    <th>REVENUE</th>
+                                    <th>STOCK</th>
+                                </tr>
+                            </thead>
+                            <tbody id="top-products-table">
+                                <!-- Products will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Sales by Category -->
+                <div class="table-container full-width">
+                    <div class="table-header">
+                        <h3>Sales by Category</h3>
+                    </div>
+                    <div class="table-content">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>CATEGORY</th>
+                                    <th>SALES AMOUNT</th>
+                                    <th>% OF TOTAL</th>
+                                    <th>ORDERS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="category-sales-table">
+                                <!-- Categories will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Información de Contacto</h4>
+                    <p>Email: info@yacobs.com</p>
+                    <p>Teléfono: (555) 123-4567</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Administración</h4>
+                    <ul>
+                        <li><a href="admin.html">Panel de Admin</a></li>
+                    </ul>
+                </div>
+                <div class="footer-logo">
+                    <img src="https://xdmncndcvpkiyjxlrcms.supabase.co/storage/v1/object/public/logos/Yacobs%20Logo.png" 
+                         alt="Yacobs Logo" 
+                         class="footer-logo-img">
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="landing.html">Inicio</a></li>
+                        <li><a href="about.html">Sobre Nosotros</a></li>
+                        <li><a href="catalog.html">Catálogo</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Desarrollo Web</h4>
+                    <p>Este sitio web fue creado por <a href="mailto:lucianolichten@gmail.com" class="developer-link">Luciano Lichtenfeld</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Yacobs. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script defer src="https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+    <script defer src="supabase-config.js"></script>
+    <script defer src="analytics.js"></script>
+</body>
+</html>

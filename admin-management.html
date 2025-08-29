@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Management - Yacobs</title>
+    <link rel="stylesheet" href="styles.css?v=2.3">
+    <link rel="stylesheet" href="admin.css?v=1.0">
+    <style>
+        .admin-management {
+            padding: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .admin-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .admin-list {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .admin-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .admin-info {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .admin-email {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .admin-role {
+            font-size: 0.9rem;
+            color: #6c757d;
+            text-transform: capitalize;
+        }
+        
+        .admin-status {
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .status-active {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status-inactive {
+            background: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <a href="landing.html" class="logo">
+                    <img src="https://xdmncndcvpkiyjxlrcms.supabase.co/storage/v1/object/public/logos/Yacobs%20Logo.png" alt="Yacobs Logo">
+                </a>
+                <ul class="nav-links">
+                    <li><a href="landing.html">Home</a></li>
+                    <li class="dropdown">
+                        <a href="catalog.html">Catálogo</a>
+                        <div class="dropdown-content">
+                            <a href="catalog.html">Todos los Productos</a>
+                            <a href="catalog.html?category=Salsas y Escabeches">Salsas y Escabeches</a>
+                            <a href="catalog.html?category=Mermeladas">Mermeladas</a>
+                            <a href="catalog.html?category=Frutas al Jugo">Frutas al Jugo</a>
+            
+                            <a href="catalog.html?category=Conservas y Encurtidos">Conservas y Encurtidos</a>
+                            <a href="catalog.html?category=Purés y Carnes de Fruta">Purés y Carnes de Fruta</a>
+                            <a href="catalog.html?category=Granos y Otros">Granos y Otros</a>
+                        </div>
+                    </li>
+
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="admin-main">
+        <div class="admin-management">
+            <div class="admin-header">
+                <h1>👥 Admin Management</h1>
+                <p>Manage admin users and their access permissions</p>
+            </div>
+
+            <!-- Add New Admin Form -->
+            <div class="admin-form">
+                <h2>Add New Admin User</h2>
+                <form id="add-admin-form">
+                    <div class="form-group">
+                        <label for="new-admin-email">Email Address</label>
+                        <input type="email" id="new-admin-email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="new-admin-password">Password</label>
+                        <input type="password" id="new-admin-password" name="password" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="new-admin-role">Role</label>
+                        <select id="new-admin-role" name="role" required>
+                            <option value="admin">Admin</option>
+                            <option value="manager">Manager</option>
+                            <option value="owner">Owner</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="admin-login-btn">
+                        <span class="btn-text">Add Admin User</span>
+                        <span class="btn-loading" style="display: none;">Adding...</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Admin Users List -->
+            <div class="admin-list">
+                <h2>Current Admin Users</h2>
+                <div id="admin-users-list">
+                    <p>Loading admin users...</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Notification -->
+    <div id="admin-notification" class="admin-notification"></div>
+
+    <!-- Supabase Scripts -->
+    <script defer src="https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+    <script defer src="supabase-config.js"></script>
+    <script defer src="admin-management.js"></script>
+</body>
+</html>

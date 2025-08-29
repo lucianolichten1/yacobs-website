@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso Administrativo - Yacobs</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css?v=3.2">
+    <link rel="stylesheet" href="admin.css?v=1.1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="sticky top-0 bg-white shadow-sm z-50 transition-shadow duration-200 w-full" id="header">
+        <nav class="w-full px-6">
+            <div class="flex items-center justify-between h-[99px] w-full">
+                <!-- Left: Logo -->
+                <div class="flex-shrink-0 -ml-6 -mt-6">
+                    <a href="landing.html">
+                        <img src="https://xdmncndcvpkiyjxlrcms.supabase.co/storage/v1/object/public/logos/Yacobs%20Logo.png" 
+                             alt="Yacobs Logo" 
+                             class="h-[200px] w-auto">
+                    </a>
+                </div>
+                
+                <!-- Center: Desktop Navigation (hidden on mobile) -->
+                <div class="hidden lg:flex items-center justify-center flex-1 space-x-8 -mt-4">
+                    <a href="landing.html" class="text-[#C71F1F] font-bold text-lg hover:text-[#FF6B6B] transition-colors duration-200">Inicio</a>
+                    
+                    <div class="w-px h-6 bg-[#C71F1F] opacity-50"></div>
+                    
+                    <!-- Desktop Dropdown -->
+                    <div class="relative group">
+                        <a href="catalog.html" class="text-[#C71F1F] font-bold text-lg hover:text-[#FF6B6B] transition-colors duration-200 flex items-center">
+                            Catálogo
+                            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </a>
+                        <div class="absolute top-full left-0 mt-2 w-64 bg-white rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                            <div class="py-2">
+                                <a href="catalog.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-[#C71F1F] transition-colors duration-200">Todos los Productos</a>
+                                <a href="catalog.html?category=Salsas y Escabeches" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-[#C71F1F] transition-colors duration-200">Salsas y Escabeches</a>
+                                <a href="catalog.html?category=Mermeladas" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-[#C71F1F] transition-colors duration-200">Mermeladas</a>
+                                <a href="catalog.html?category=Frutas al Jugo" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-[#C71F1F] transition-colors duration-200">Frutas al Jugo</a>
+
+                                <a href="catalog.html?category=Conservas y Encurtidos" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-[#C71F1F] transition-colors duration-200">Conservas y Encurtidos</a>
+                                <a href="catalog.html?category=Purés y Carnes de Fruta" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-[#C71F1F] transition-colors duration-200">Purés y Carnes de Fruta</a>
+                                <a href="catalog.html?category=Granos y Otros" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 hover:text-[#C71F1F] transition-colors duration-200">Granos y Otros</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="w-px h-6 bg-[#C71F1F] opacity-50"></div>
+                    
+                    <a href="about.html" class="text-[#C71F1F] font-bold text-lg hover:text-[#FF6B6B] transition-colors duration-200">Sobre Nosotros</a>
+                    
+                    <div class="w-px h-6 bg-[#C71F1F] opacity-50"></div>
+                    
+                    <a href="landing.html#contact-section" class="text-[#C71F1F] font-bold text-lg hover:text-[#FF6B6B] transition-colors duration-200">Contáctanos</a>
+                </div>
+                
+                <!-- Right: Actions -->
+                <div class="flex items-center space-x-6 flex-shrink-0 -mt-4">
+                    <!-- Social Icons (hidden on mobile) -->
+                    <div class="hidden lg:flex items-center space-x-2">
+                        <a href="https://instagram.com/yacobs_productos" target="_blank" class="text-[#C71F1F] hover:text-[#FF6B6B] transition-colors duration-200 p-2">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <div class="w-px h-5 bg-[#C71F1F] opacity-50"></div>
+                        <a href="https://facebook.com/yacobs_productos" target="_blank" class="text-[#C71F1F] hover:text-[#FF6B6B] transition-colors duration-200 p-2">
+                            <i class="fab fa-facebook text-xl"></i>
+                        </a>
+                    </div>
+                    
+                    <!-- Search Icon -->
+                    <button id="openSearch" class="text-[#C71F1F] hover:text-[#FF6B6B] transition-colors duration-200 p-2" aria-label="Buscar">
+                        <i class="fas fa-search text-xl"></i>
+                    </button>
+                    
+                    <!-- Hamburger Menu Button (mobile only) -->
+                    <button id="hamburger" 
+                            class="lg:hidden text-[#C71F1F] p-2 focus:outline-none focus:ring-2 focus:ring-[#C71F1F] focus:ring-offset-2 rounded-md"
+                            aria-controls="mobile-menu"
+                            aria-expanded="false"
+                            aria-label="Abrir menú">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu Dropdown -->
+            <div id="mobile-menu" 
+                 class="lg:hidden fixed inset-0 bg-black bg-opacity-50 z-40 opacity-0 invisible transition-all duration-200"
+                 aria-hidden="true">
+                <div class="bg-white shadow-lg transform translate-y-[-100%] transition-transform duration-200">
+                    <div class="px-4 py-6 space-y-4">
+                        <!-- Mobile Menu Header -->
+                        <div class="flex items-center justify-between border-b border-gray-200 pb-4">
+                            <h3 class="text-lg font-bold text-[#C71F1F]">Menú</h3>
+                            <button id="close-mobile-menu" 
+                                    class="text-gray-500 hover:text-[#C71F1F] p-2 focus:outline-none"
+                                    aria-label="Cerrar menú">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        
+                        <!-- Mobile Navigation Links -->
+                        <nav class="space-y-2">
+                            <a href="landing.html" class="block py-3 px-4 text-[#C71F1F] font-semibold hover:bg-gray-100 rounded-lg transition-colors duration-200">Inicio</a>
+                            
+                            <!-- Mobile Dropdown -->
+                            <div class="relative">
+                                <button id="mobile-catalog-toggle" 
+                                        class="w-full text-left py-3 px-4 text-[#C71F1F] font-semibold hover:bg-gray-100 rounded-lg transition-colors duration-200 flex items-center justify-between"
+                                        aria-expanded="false">
+                                    Catálogo
+                                    <svg class="w-4 h-4 transform transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                    </svg>
+                                </button>
+                                <div id="mobile-catalog-menu" class="hidden pl-4 space-y-1 mt-2">
+                                    <a href="catalog.html" class="block py-2 px-4 text-gray-700 hover:text-[#C71F1F] hover:bg-gray-50 rounded transition-colors duration-200">Todos los Productos</a>
+                                    <a href="catalog.html?category=Salsas y Escabeches" class="block py-2 px-4 text-gray-700 hover:text-[#C71F1F] hover:bg-gray-50 rounded transition-colors duration-200">Salsas y Escabeches</a>
+                                    <a href="catalog.html?category=Mermeladas" class="block py-2 px-4 text-gray-700 hover:text-[#C71F1F] hover:bg-gray-50 rounded transition-colors duration-200">Mermeladas</a>
+                                    <a href="catalog.html?category=Frutas al Jugo" class="block py-2 px-4 text-gray-700 hover:text-[#C71F1F] hover:bg-gray-50 rounded transition-colors duration-200">Frutas al Jugo</a>
+
+                                    <a href="catalog.html?category=Conservas y Encurtidos" class="block py-2 px-4 text-gray-700 hover:text-[#C71F1F] hover:bg-gray-50 rounded transition-colors duration-200">Conservas y Encurtidos</a>
+                                    <a href="catalog.html?category=Purés y Carnes de Fruta" class="block py-2 px-4 text-gray-700 hover:text-[#C71F1F] hover:bg-gray-50 rounded transition-colors duration-200">Purés y Carnes de Fruta</a>
+                                    <a href="catalog.html?category=Granos y Otros" class="block py-2 px-4 text-gray-700 hover:text-[#C71F1F] hover:bg-gray-50 rounded transition-colors duration-200">Granos y Otros</a>
+                                </div>
+                            </div>
+                            
+                            <a href="about.html" class="block py-3 px-4 text-[#C71F1F] font-semibold hover:bg-gray-100 rounded-lg transition-colors duration-200">Sobre Nosotros</a>
+                            <a href="landing.html#contact-section" class="block py-3 px-4 text-[#C71F1F] font-semibold hover:bg-gray-100 rounded-lg transition-colors duration-200">Contáctanos</a>
+                        </nav>
+                        
+                        <!-- Mobile Social Icons -->
+                        <div class="flex items-center space-x-4 pt-4 border-t border-gray-200">
+                            <a href="https://instagram.com/yacobs_productos" target="_blank" class="text-[#C71F1F] hover:text-[#FF6B6B] transition-colors duration-200 p-2">
+                                <i class="fab fa-instagram text-xl"></i>
+                            </a>
+                            <div class="w-px h-5 bg-[#C71F1F] opacity-50"></div>
+                            <a href="https://facebook.com/yacobs_productos" target="_blank" class="text-[#C71F1F] hover:text-[#FF6B6B] transition-colors duration-200 p-2">
+                                <i class="fab fa-facebook text-xl"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="admin-main">
+        <div class="admin-container">
+            <div class="admin-login-card">
+                <div class="admin-header">
+                    <h1>🔐 Acceso Administrativo</h1>
+                    <p>Ingresa tus credenciales para acceder al panel administrativo</p>
+                </div>
+
+                <form id="admin-login-form" class="admin-form">
+                    <div class="form-group">
+                        <label for="admin-email">Correo Electrónico</label>
+                        <input type="email" id="admin-email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="admin-password">Contraseña</label>
+                        <input type="password" id="admin-password" name="password" required>
+                    </div>
+
+                    <button type="submit" class="admin-login-btn">
+                        <span class="btn-text">Iniciar Sesión</span>
+                        <span class="btn-loading" style="display: none;">Iniciando Sesión...</span>
+                    </button>
+                </form>
+
+                <div class="admin-footer">
+                    <p>¿Necesitas ayuda? Contacta a <a href="mailto:lucianolichten@gmail.com" class="text-[#C71F1F] hover:text-[#FF6B6B] transition-colors duration-200">Luciano Lichtenfeld</a></p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Admin Panel (hidden until login) -->
+    <div id="admin-panel" class="admin-panel" style="display: none;">
+        <div class="admin-panel-header">
+            <h2>¡Bienvenido, <span id="admin-name">Administrador</span>!</h2>
+            <button id="logout-btn" class="logout-btn">Cerrar Sesión</button>
+        </div>
+        
+        <div class="admin-panel-content">
+            <div class="admin-menu">
+                <a href="analytics.html" class="admin-menu-item">
+                    <div class="menu-icon">📊</div>
+                    <div class="menu-content">
+                        <h3>Panel de Análisis</h3>
+                        <p>Ver reportes de ventas y métricas del negocio</p>
+                    </div>
+                </a>
+                
+                <a href="products.html" class="admin-menu-item">
+                    <div class="menu-icon">📦</div>
+                    <div class="menu-content">
+                        <h3>Gestión de Productos</h3>
+                        <p>Agregar, editar y gestionar productos</p>
+                    </div>
+                </a>
+                
+                <a href="admin-management.html" class="admin-menu-item">
+                    <div class="menu-icon">👥</div>
+                    <div class="menu-content">
+                        <h3>Gestión de Administradores</h3>
+                        <p>Agregar y gestionar usuarios administrativos</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="admin-notification" class="admin-notification"></div>
+
+    <!-- Supabase Scripts -->
+    <!-- SEARCH MODAL -->
+    <div id="searchModal" class="search-modal-fullscreen">
+        <!-- dark overlay (click to close) -->
+        <button id="overlay" class="search-overlay-bg"></button>
+        
+        <!-- modal card -->
+        <div class="search-modal-card">
+            <div class="search-header">
+                <h3>Buscar en Yacobs</h3>
+                <button id="closeSearch" class="close-search">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="search-input-container">
+                <input type="text" id="search-input" placeholder="Buscar productos..." onkeyup="performSearch()">
+                <i class="fas fa-search search-input-icon"></i>
+            </div>
+            <div class="search-results" id="search-results">
+                <!-- Search results will appear here -->
+            </div>
+        </div>
+    </div>
+    
+    <script defer src="https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+    <script defer src="supabase-config.js"></script>
+    <script defer src="admin.js?v=1.1"></script>
+    <script defer src="search.js?v=1.0"></script>
+    
+    <!-- Hamburger Menu JavaScript -->
+    <script>
+    (function() {
+        // Mobile menu functionality
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const closeMobileMenu = document.getElementById('close-mobile-menu');
+        const mobileCatalogToggle = document.getElementById('mobile-catalog-toggle');
+        const mobileCatalogMenu = document.getElementById('mobile-catalog-menu');
+        const header = document.getElementById('header');
+        
+        // Toggle mobile menu
+        function toggleMobileMenu() {
+            const isOpen = mobileMenu.classList.contains('opacity-100');
+            
+            if (isOpen) {
+                // Close menu
+                mobileMenu.classList.remove('opacity-100', 'visible');
+                mobileMenu.classList.add('opacity-0', 'invisible');
+                mobileMenu.querySelector('.bg-white').classList.add('translate-y-[-100%]');
+                mobileMenu.querySelector('.bg-white').classList.remove('translate-y-0');
+                
+                // Update ARIA attributes
+                hamburger.setAttribute('aria-expanded', 'false');
+                mobileMenu.setAttribute('aria-hidden', 'true');
+                
+                // Unlock body scroll
+                document.body.style.overflow = '';
+            } else {
+                // Open menu
+                mobileMenu.classList.remove('opacity-0', 'invisible');
+                mobileMenu.classList.add('opacity-100', 'visible');
+                mobileMenu.querySelector('.bg-white').classList.remove('translate-y-[-100%]');
+                mobileMenu.querySelector('.bg-white').classList.add('translate-y-0');
+                
+                // Update ARIA attributes
+                hamburger.setAttribute('aria-expanded', 'true');
+                mobileMenu.setAttribute('aria-hidden', 'false');
+                
+                // Lock body scroll
+                document.body.style.overflow = 'hidden';
+                
+                // Focus trap - focus first focusable element
+                const firstFocusable = mobileMenu.querySelector('a, button');
+                if (firstFocusable) firstFocusable.focus();
+            }
+        }
+        
+        // Toggle mobile catalog submenu
+        function toggleMobileCatalog() {
+            const isExpanded = mobileCatalogToggle.getAttribute('aria-expanded') === 'true';
+            
+            if (isExpanded) {
+                mobileCatalogMenu.classList.add('hidden');
+                mobileCatalogToggle.setAttribute('aria-expanded', 'false');
+                mobileCatalogToggle.querySelector('svg').classList.remove('rotate-180');
+            } else {
+                mobileCatalogMenu.classList.remove('hidden');
+                mobileCatalogToggle.setAttribute('aria-expanded', 'true');
+                mobileCatalogToggle.querySelector('svg').classList.add('rotate-180');
+            }
+        }
+        
+        // Event listeners
+        hamburger.addEventListener('click', toggleMobileMenu);
+        closeMobileMenu.addEventListener('click', toggleMobileMenu);
+        mobileCatalogToggle.addEventListener('click', toggleMobileCatalog);
+        
+        // Close menu when clicking overlay
+        mobileMenu.addEventListener('click', function(e) {
+            if (e.target === mobileMenu) {
+                toggleMobileMenu();
+            }
+        });
+        
+        // Close menu on Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && mobileMenu.classList.contains('opacity-100')) {
+                toggleMobileMenu();
+            }
+        });
+        
+        // Close menu when clicking on navigation links
+        const mobileNavLinks = mobileMenu.querySelectorAll('a[href]');
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                if (this.getAttribute('href') !== '#') {
+                    toggleMobileMenu();
+                }
+            });
+        });
+        
+        // Focus trap for mobile menu
+        function trapFocus(e) {
+            if (!mobileMenu.classList.contains('opacity-100')) return;
+            
+            const focusableElements = mobileMenu.querySelectorAll('a, button, input, textarea, select, [tabindex]:not([tabindex="-1"])');
+            const firstElement = focusableElements[0];
+            const lastElement = focusableElements[focusableElements.length - 1];
+            
+            if (e.key === 'Tab') {
+                if (e.shiftKey) {
+                    if (document.activeElement === firstElement) {
+                        e.preventDefault();
+                        lastElement.focus();
+                    }
+                } else {
+                    if (document.activeElement === lastElement) {
+                        e.preventDefault();
+                        firstElement.focus();
+                    }
+                }
+            }
+        }
+        
+        document.addEventListener('keydown', trapFocus);
+        
+        // Optional: ResizeObserver for collision detection
+        if (window.ResizeObserver) {
+            const resizeObserver = new ResizeObserver(entries => {
+                for (let entry of entries) {
+                    const header = entry.target;
+                    const logo = header.querySelector('img');
+                    const desktopNav = header.querySelector('.hidden.lg\\:flex');
+                    
+                    if (logo && desktopNav) {
+                        const logoWidth = logo.offsetWidth;
+                        const navWidth = desktopNav.offsetWidth;
+                        const containerWidth = header.offsetWidth;
+                        const availableSpace = containerWidth - logoWidth - 100; // 100px buffer
+                        
+                        if (navWidth > availableSpace) {
+                            header.setAttribute('data-compact', 'true');
+                        } else {
+                            header.removeAttribute('data-compact');
+                        }
+                    }
+                }
+            });
+            
+            if (header) {
+                resizeObserver.observe(header);
+            }
+        }
+        
+        // Add scroll shadow to header
+        let lastScrollY = window.scrollY;
+        function updateHeaderShadow() {
+            const currentScrollY = window.scrollY;
+            
+            if (currentScrollY > 0) {
+                header.classList.add('shadow-md');
+            } else {
+                header.classList.remove('shadow-md');
+            }
+            
+            lastScrollY = currentScrollY;
+        }
+        
+        window.addEventListener('scroll', updateHeaderShadow);
+        updateHeaderShadow(); // Initial call
+    })();
+    </script>
+</body>
+</html>

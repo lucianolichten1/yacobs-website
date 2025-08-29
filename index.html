@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redirecting to Yacobs</title>
+    <meta http-equiv="refresh" content="0; url=landing.html">
+</head>
+<body>
+    <div style="text-align: center; padding: 50px; font-family: Arial, sans-serif;">
+        <h1>Redirecting to Yacobs...</h1>
+        <p>If you are not redirected automatically, <a href="landing.html">click here</a>.</p>
+    </div>
+    
+    <header>
+        <nav>
+            <div class="nav-container">
+                <a href="landing.html" class="logo">
+                    <img src="https://xdmncndcvpkiyjxlrcms.supabase.co/storage/v1/object/public/logos/Yacobs%20Logo.png" alt="Yacobs Logo">
+                </a>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="catalog.html">Catalog</a></li>
+
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h2>Welcome to Yacobs</h2>
+                <p>Your trusted partner for innovative solutions</p>
+                <button class="cta-button">Get Started</button>
+            </div>
+        </section>
+
+        <section id="about" class="about">
+            <div class="container">
+                <h2>About Us</h2>
+                <p>We are dedicated to providing exceptional service and innovative solutions for our clients.</p>
+            </div>
+        </section>
+
+        <!-- New Arrivals Section -->
+        <section id="new-arrivals" class="new-arrivals">
+            <div class="container">
+                <div class="section-header">
+                    <h2>New Arrivals</h2>
+                    <p>Discover our latest products</p>
+                </div>
+                <div class="products-showcase" id="new-arrivals-grid">
+                    <!-- New arrivals will be populated by JavaScript -->
+                </div>
+                <div class="section-footer">
+                    <a href="catalog.html" class="view-all-btn">View All Products</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hot Sales Section -->
+        <section id="hot-sales" class="hot-sales">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Hot Sales</h2>
+                    <p>Best deals and discounts</p>
+                </div>
+                <div class="products-showcase" id="hot-sales-grid">
+                    <!-- Hot sales will be populated by JavaScript -->
+                </div>
+                <div class="section-footer">
+                    <a href="catalog.html" class="view-all-btn">Shop All Deals</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Stats Section -->
+        <section id="quick-stats" class="quick-stats">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">📦</div>
+                        <div class="stat-number" id="total-products">0</div>
+                        <div class="stat-label">Products</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🛍️</div>
+                        <div class="stat-number" id="total-orders">0</div>
+                        <div class="stat-label">Orders</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⭐</div>
+                        <div class="stat-number">4.8</div>
+                        <div class="stat-label">Rating</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🚚</div>
+                        <div class="stat-number">24h</div>
+                        <div class="stat-label">Delivery</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact">
+            <div class="container">
+                <h2>Contact Us</h2>
+                <form class="contact-form">
+                    <input type="text" placeholder="Name" required>
+                    <input type="email" placeholder="Email" required>
+                    <textarea placeholder="Message" rows="5" required></textarea>
+                    <button type="submit">Send Message</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Información de Contacto</h4>
+                    <p>Email: info@yacobs.com</p>
+                    <p>Teléfono: (555) 123-4567</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Administración</h4>
+                    <ul>
+                        <li><a href="analytics.html">Analytics</a></li>
+                        <li><a href="products.html">Products</a></li>
+                    </ul>
+                </div>
+                <div class="footer-logo">
+                    <img src="https://xdmncndcvpkiyjxlrcms.supabase.co/storage/v1/object/public/logos/Yacobs%20Logo.png" 
+                         alt="Yacobs Logo" 
+                         class="footer-logo-img">
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="#home">Inicio</a></li>
+                        <li><a href="#about">Sobre Nosotros</a></li>
+                        <li><a href="#contact">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Desarrollo Web</h4>
+                    <p>Este sitio web fue creado por <a href="mailto:lucianolichten@gmail.com" class="developer-link">Luciano Lichtenfeld</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Yacobs. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script defer src="https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+    <script defer src="supabase-config.js"></script>
+    <script defer src="script.js"></script>
+</body>
+</html>
